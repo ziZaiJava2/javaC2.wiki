@@ -1,1 +1,1 @@
-Welcome to the javaC2 wiki!
+如何获取作业？
