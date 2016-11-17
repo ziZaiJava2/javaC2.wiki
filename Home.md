@@ -1,4 +1,22 @@
-如何获取作业？
+### 如何获取作业？
+
+初始条件：
+* 安装git
+* 申请github账号
+* 账号被加入到作业的项目中（需要自己通过邮件确认），否则只能获取，不能提交作业
+
+
+#### clone作业项目，这个只需要最开始做一次
+
+```bash
+git clone git@github.com:ziZaiJava2/javaC2.git
+```
+
+#### 创建自己的分支以及远程分支
+TBD
+谁来补充以下！！
+
+#### 获取每次老师发布的作业
 
 ```bash
 git checkout master
@@ -9,3 +27,7 @@ git checkout youtbranch
 
 git rebase -i master
 ```
+
+#### 提交作业到自己分支
+TBD
+谁来补充以下!!
