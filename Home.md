@@ -13,9 +13,9 @@ git clone git@github.com:ziZaiJava2/javaC2.git
 ```
 
 ### 2. 创建自己的分支以及远程分支
-TBD
-谁来补充以下！！
-
+```bash
+123456
+```
 ### 3. 获取每次老师发布的作业
 
 ```bash
