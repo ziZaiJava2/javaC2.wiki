@@ -40,14 +40,12 @@ git rebase --continue
 这两步重复来，直到你的分支名后面分数消失。
 ```
 
-
-### 4. 提交作业到自己分支
+### 4. 写好作业后，提交作业到自己分支
 ```bash
 git checkout yourbranch
 
-＃　TODO: 下面这一步要加个说明是写好作业后，要不提交什么东西啊。
-git add .        (注意：add之后还有一个空格，一个‘.’,TODO:这里最好说明一下.是什么意思，或者告诉他必须在项目根目录做这个操作)
+git add .        (注意：add之后还有一个空格，一个‘.’,并且这个操作必须在，你把老师作业pull下来之后作业所在的目录下完成)
 
-git commit -i "homework"（TODO: 不要每次都用这个注释，注释应该说明你提交的东西是什么，简单说明）
+git commit -i "homework"（这里的homework只是个例子，说明我交的东西的类型是作业，可以所交东西的类型更改）
 
-git push origin yourbranch(TODO: 是不是还漏掉了怎么配置up-stream,这样就不需要带上branch　name了)
+git push origin yourbranch(TODO: 是不是还漏掉了怎么配置up-stream,这样就不需要带上branch　name了【这个是真的不会，网上的都看不懂】)
