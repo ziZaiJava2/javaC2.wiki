@@ -33,7 +33,7 @@ git checkout youtbranch
 
 git rebase -i master
 
-此时你会进入一个vi界面，Shirt+：  然后输入wq，再按回车就会退出界面。
+此时你会进入一个vi界面，Shirt+‘：’  然后输入wq，再按回车就会退出界面。
 
 然后可能你的分支名后面会有rebase +一个分数，这个说明出现了冲突，继续以下步骤。
 git add .
