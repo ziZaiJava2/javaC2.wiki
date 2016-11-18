@@ -36,7 +36,7 @@ git rebase -i master
 ```bash
 git checkout yourbranch
 
-git add .            (add之后还有一个空格，一个‘.’)
+git add .        (注意：add之后还有一个空格，一个‘.’)
 
 git commit -i "homework"
 
