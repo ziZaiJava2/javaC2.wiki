@@ -14,11 +14,11 @@ git clone git@github.com:ziZaiJava2/javaC2.git
 
 ### 2. 创建自己的分支以及远程分支
 ```bash
-git branch 分支名
+git branch "newbranch"
 
-git checkout 分支名
+git checkout yourbranch
 
-git push origin 分支名
+git push origin yourbranch
 ```
 ### 3. 获取每次老师发布的作业
 
@@ -34,10 +34,10 @@ git rebase -i master
 
 ### 4. 提交作业到自己分支
 ```bash
-git checkout 自己分支名
+git checkout yourbranch
 
 git add .            (add之后还有一个空格，一个‘.’)
 
 git commit -i "homework"
 
-git push origin 自己分支名
+git push origin yourbranch
