@@ -33,8 +33,11 @@ git checkout youtbranch
 
 git rebase -i master
 
-＃　TODO: 这样就完了么，是不是还有可能会冲突
+此时可能你的分支名后面会有rebase +一个分数，这个说明出现了冲突，继续以下步骤。
+git add .
 
+git rebase --continue
+这两步重复来，直到你的分支名后面分数消失。
 ```
 
 
