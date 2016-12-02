@@ -5,6 +5,13 @@
     <version>5.1.39</version>
 </dependency>
 添加到自己工程对应的pom文件中
+```xml
+<dependency>
+    <groupId>mysql</groupId>
+    <artifactId>mysql-connector-java</artifactId>
+    <version>5.1.39</version>
+</dependency>
+```
 
 ## 代码讲解
 * 
