@@ -22,3 +22,6 @@ ProductionDAO.class. 其中包含五个方法
 * updateProduction(Production production) 无返回值  当调用这个方法时，根据productionId 更改 production对象里的数据到对应的数据库中
 * getProduction(int productionId) 通过给定的产品id 去数据库查找对应数据，  返回值是一个会把Production 对象
 * getAllProduction() 查找所有的商品， 方法返回值是一个 list。
+
+
+# 要求按照上面给的例子完成user production order category四张表对应的Java类 已经DAO类
