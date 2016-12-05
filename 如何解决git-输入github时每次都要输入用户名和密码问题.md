@@ -2,6 +2,6 @@
 
 git remote rm origin
 
-git remote add origin git@github.com:wei0long/AugmentedReality.git
+git remote add origin git@github.com:ziZaiJava2/online-shopping.git
 
 git push origin
