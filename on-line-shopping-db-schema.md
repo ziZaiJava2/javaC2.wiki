@@ -39,10 +39,10 @@ create table orders(
 
 create table users(
 	id int not null auto_increment,
-	name varchar(40) not null,
-	cute_name varchar(40) not null,
+	login_name varchar(40) unique not null,
+	nick_name varchar(40) not null,
 	default_address_id int,
-	email varchar(40) unique,
+	email varchar(40) unique not null,
 	password varchar(40),
 	primary key(id)
 );
