@@ -51,6 +51,7 @@ create table user_address(
 	id int not null auto_increment,
 	address varchar(100) not null,
 	user_id int not null,
+        is_default boolean default false,
     primary key(id)
 );
 ```
