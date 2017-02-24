@@ -20,3 +20,58 @@
 * 创建自己的Realm类 继承AuthorizingRealm 实现要求的方法
 * 创建Filter类继承于AccessControlFilter 用来拦截所有的http Request 确保身份权限认证 
 * 配置 spring 和web.xml 把shiro集成到web工程里
+
+## web.xml
+配置filter， 不能直接配置我们实现的filter 而是配置spring提供的代理filter. 因为我们要通过spring来管理我们的filter或者spring注入一些bean。
+```xml
+	<filter>
+    	<filter-name>shiroFilter</filter-name>
+    	<filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
+    	<init-param>
+        	<param-name>targetFilterLifecycle</param-name>
+        	<param-value>true</param-value>
+    	</init-param>
+	</filter>
+	<filter-mapping>
+    	<filter-name>shiroFilter</filter-name>
+    	<url-pattern>/*</url-pattern>
+	</filter-mapping>
+```
+
+## applicationContext.xml
+```xml
+	<bean id="tokenFilter" class="com.zzty.filter.TokenAuthenticationFilter" />
+	<bean id="shiroFilter" class="org.apache.shiro.spring.web.ShiroFilterFactoryBean">
+		<property name="securityManager" ref="securityManager" />
+		<property name="filters">
+			<util:map>
+				<entry key="tokenAuthc" value-ref="tokenFilter" />
+			</util:map>
+		</property>
+		<property name="filterChainDefinitions">
+			<value>
+				/** = tokenAuthc
+			</value>
+		</property>
+	</bean>
+	<bean id="securityManager" class="org.apache.shiro.web.mgt.DefaultWebSecurityManager">
+		<property name="realm" ref="bearerTokenRealm" />
+		<property name="subjectDAO.sessionStorageEvaluator.sessionStorageEnabled"
+			value="false" />
+		<property name="sessionManager" ref="sessionManager" />
+	</bean>
+
+	<bean id="bearerTokenRealm" class="com.zzty.security.BearerTokenRealm" />
+	<bean id="sessionManager" class="org.apache.shiro.session.mgt.DefaultSessionManager">
+		<property name="sessionValidationSchedulerEnabled" value="false" />
+	</bean>
+	<bean
+		class="org.springframework.aop.framework.autoproxy.DefaultAdvisorAutoProxyCreator"
+		depends-on="lifecycleBeanPostProcessor" />
+	<bean id="lifecycleBeanPostProcessor" class="org.apache.shiro.spring.LifecycleBeanPostProcessor" />
+	<bean
+		class="org.apache.shiro.spring.security.interceptor.AuthorizationAttributeSourceAdvisor">
+		<property name="securityManager" ref="securityManager" />
+	</bean>
+```
+
